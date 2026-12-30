@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, useMemo } from 'react';
 import { createPortal } from 'react-dom';
 import GoogleMapReact from 'google-map-react';
+import { GOOGLE_MAPS_BOOTSTRAP } from '@/constants/googleMaps';
 import { MobileRoute, RoutePoint } from '@/types/route';
 import { getRouteCenter, calculateZoom, getRouteSegments } from '../utils/routeUtils';
 import { SensorInfoWindow } from '@/features/map-dashboard/components/SensorInfoWindow';
@@ -261,7 +262,7 @@ export const RouteMap = ({ route, currentPointIndex, onPointClick }: RouteMapPro
   return (
     <div style={{ height: '100%', width: '100%', position: 'relative' }}>
       <GoogleMapReact
-        bootstrapURLKeys={{ key: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || '' }}
+        bootstrapURLKeys={GOOGLE_MAPS_BOOTSTRAP}
         center={center}
         zoom={zoom}
         options={{

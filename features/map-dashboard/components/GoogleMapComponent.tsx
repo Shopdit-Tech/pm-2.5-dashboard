@@ -1,6 +1,7 @@
 import { useState, useMemo, useCallback, useEffect, useRef } from 'react';
 import GoogleMapReact from 'google-map-react';
 import { Modal } from 'antd';
+import { GOOGLE_MAPS_BOOTSTRAP } from '@/constants/googleMaps';
 import { SensorData } from '@/types/sensor';
 import { SensorMarker } from './SensorMarker';
 import { SensorInfoWindow } from './SensorInfoWindow';
@@ -72,7 +73,6 @@ export const GoogleMapComponent = ({
   }, [externalSelectedSensorId, sensors, center, zoom]);
 
   console.log('📍 Sensors to render:', sensors.length);
-  console.log('🔑 API Key exists:', !!process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY);
 
   // Find the actual sensor objects from IDs using latest sensors array
   const selectedSensor = useMemo(
@@ -109,7 +109,7 @@ export const GoogleMapComponent = ({
   return (
     <div style={{ height: '100%', width: '100%' }}>
       <GoogleMapReact
-        bootstrapURLKeys={{ key: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || '' }}
+        bootstrapURLKeys={GOOGLE_MAPS_BOOTSTRAP}
         center={mapCenter}
         zoom={mapZoom}
         options={{
